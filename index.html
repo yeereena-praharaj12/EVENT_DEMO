@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CelebrateLife | Premium Event Planning</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Animate.css for additional animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    :root {
+      --primary-color: #FF6B8B;
+      --secondary-color: #6C63FF;
+      --accent-color: #FFD166;
+      --dark-color: #333333;
+      --light-color: #F8F9FA;
+      --gradient-primary: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%);
+      --gradient-secondary: linear-gradient(135deg, #6C63FF 0%, #9D9BF2 100%);
+      --gradient-dark: linear-gradient(135deg, #333333 0%, #555555 100%);
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* Navbar Styles */
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+
+    .navbar {
+      padding: 1.2rem 0;
+      transition: var(--transition);
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      margin: 0 10px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      left: 0;
+      bottom: 0;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section - Fixed Responsiveness */
+    .hero-section {
+      height: 100vh;
+      min-height: 600px;
+      max-height: 1200px;
+      background: var(--gradient-primary);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      color: white;
+      padding-top: 80px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="white" opacity="0.05"/></svg>') repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      opacity: 0.9;
+    }
+
+    /* Hero Image Styles */
+    .hero-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: float 6s ease-in-out infinite;
+      margin-top: 30px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      max-height: 500px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .rounded-lg {
+      border-radius: 20px !important;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* Book Now Button */
+    .book-now-btn {
+      background: white;
+      color: var(--primary-color);
+      font-weight: 600;
+      padding: 15px 35px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .book-now-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      color: white;
+    }
+
+    .book-now-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: var(--gradient-primary);
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .book-now-btn:hover::before {
+      width: 100%;
+    }
+
+    /* Secondary Button - Fixed to be clickable */
+    .secondary-btn {
+      background: transparent;
+      color: white;
+      font-weight: 600;
+      padding: 15px 35px;
+      border-radius: 50px;
+      border: 2px solid white;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .secondary-btn:hover {
+      background: white;
+      color: var(--primary-color);
+      transform: translateY(-5px);
+      text-decoration: none;
+    }
+
+    /* Floating Elements Animation */
+    .floating-element {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 1;
+    }
+
+    .floating-1 {
+      width: 150px;
+      height: 150px;
+      background: white;
+      top: 10%;
+      right: 10%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-2 {
+      width: 100px;
+      height: 100px;
+      background: var(--accent-color);
+      bottom: 15%;
+      left: 5%;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    .floating-3 {
+      width: 80px;
+      height: 80px;
+      background: var(--secondary-color);
+      top: 20%;
+      left: 15%;
+      animation: float 7s ease-in-out infinite 1s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark-color);
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-primary);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .section-title.white h2 {
+      color: white;
+    }
+
+    .section-title.white h2::after {
+      background: white;
+    }
+
+    /* Events Section */
+    .events-section {
+      background-color: var(--light-color);
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      margin-bottom: 30px;
+      height: 100%;
+    }
+
+    .event-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .event-img {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .event-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-card:hover .event-overlay {
+      opacity: 0.9;
+    }
+
+    .event-icon {
+      font-size: 3rem;
+      color: white;
+      transform: scale(0.8);
+      transition: var(--transition);
+    }
+
+    .event-card:hover .event-icon {
+      transform: scale(1);
+    }
+
+    .event-content {
+      padding: 25px;
+    }
+
+    .event-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--dark-color);
+    }
+
+    .event-description {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* Services Section */
+    .services-section {
+      background: white;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 2rem;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotateY(180deg);
+    }
+
+    .service-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+
+    .service-description {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .service-features li {
+      padding: 5px 0;
+      color: #666;
+    }
+
+    .service-features li i {
+      color: var(--primary-color);
+      margin-right: 10px;
+    }
+
+    /* About Section */
+    .about-section {
+      background: var(--light-color);
+    }
+
+    .about-image {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      height: 100%;
+      min-height: 400px;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80') center/cover;
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 25px;
+      color: var(--dark-color);
+    }
+
+    .about-content p {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    /* Team Section */
+    .team-section {
+      background: white;
+    }
+
+    .team-member {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .team-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 5px solid white;
+      box-shadow: var(--box-shadow);
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-name {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+      color: var(--dark-color);
+    }
+
+    .team-role {
+      color: var(--primary-color);
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .team-social a {
+      width: 40px;
+      height: 40px;
+      background: var(--light-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-color);
+      transition: var(--transition);
+    }
+
+    .team-social a:hover {
+      background: var(--gradient-primary);
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--gradient-dark);
+      color: white;
+    }
+
+    .contact-info {
+      margin-bottom: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+      color: white;
+    }
+
+    .contact-details p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0;
+    }
+
+    /* Fixed Contact Form Styles */
+    .contact-form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-form .form-control,
+    .contact-form .form-select {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      width: 100%;
+    }
+
+    .contact-form .form-control:focus,
+    .contact-form .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(255, 107, 139, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .contact-form .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Fixed Dropdown Styles */
+    .contact-form .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 20px;
+      padding-right: 45px;
+    }
+
+    .contact-form .form-select option {
+      background: #333333;
+      color: white;
+      padding: 10px;
+    }
+
+    /* CTA Section - Fixed Button Alignment */
+    .cta-section {
+      background: var(--gradient-secondary);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="white" opacity="0.05"/></svg>') repeat;
+    }
+
+    .cta-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 20px;
+    }
+
+    .cta-description {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    /* Modal Styling - Fixed Form Fields */
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--gradient-primary);
+      color: white;
+      border-bottom: none;
+      padding: 25px;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    /* Fixed Modal Form Fields */
+    .modal-body .form-control,
+    .modal-body .form-select {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+      transition: var(--transition);
+      background: white;
+      color: var(--dark-color);
+      width: 100%;
+    }
+
+    .modal-body .form-control:focus,
+    .modal-body .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(255, 107, 139, 0.25);
+      background: white;
+      color: var(--dark-color);
+    }
+
+    .modal-body .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 20px;
+      padding-right: 45px;
+    }
+
+    .modal-body .form-select option {
+      background: white;
+      color: var(--dark-color);
+      padding: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 70px 0 30px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .footer-description {
+      color: #aaa;
+      margin-bottom: 25px;
+      max-width: 300px;
+    }
+
+    .footer-heading {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background: var(--gradient-primary);
+      bottom: 0;
+      left: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      color: white;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background: var(--primary-color);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1199px) {
+      section {
+        padding: 80px 0;
+      }
+
+      .hero-section {
+        height: auto;
+        min-height: auto;
+        padding: 100px 0 60px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .hero-section {
+        padding: 90px 0 50px;
+      }
+
+      .hero-image {
+        margin-top: 40px;
+      }
+
+      .hero-image img {
+        height: 350px;
+      }
+
+      .stat-item {
+        min-width: 130px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 0;
+      }
+
+      .hero-section {
+        padding: 80px 0 40px;
+      }
+
+      .hero-image img {
+        height: 300px;
+      }
+
+      .hero-title {
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-content .btn {
+        width: 100%;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .hero-content .btn.me-3 {
+        margin-right: 0 !important;
+      }
+
+      .contact-form {
+        padding: 25px;
+      }
+
+      .cta-buttons .btn {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+
+      .cta-buttons .btn.me-3 {
+        margin-right: 0 !important;
+      }
+
+      .stat-item {
+        min-width: 45%;
+        margin-bottom: 20px;
+      }
+
+      .stats-container {
+        justify-content: space-around;
+      }
+    }
+
+    @media (max-width: 576px) {
+      section {
+        padding: 50px 0;
+      }
+
+      .hero-section {
+        padding: 70px 0 30px;
+      }
+
+      .hero-image img {
+        height: 250px;
+      }
+
+      .book-now-btn,
+      .secondary-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+        width: 100%;
+      }
+
+      .contact-form {
+        padding: 20px;
+      }
+
+      .modal-body {
+        padding: 20px;
+      }
+
+      .stat-item {
+        min-width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .footer {
+        padding: 50px 0 20px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-image img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">CelebrateLife</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#events">Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#team">Team</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-12">
+          <div class="hero-content">
+            <h1 class="hero-title animate__animated animate__fadeInDown">Celebrate Your Special Moments With Us</h1>
+            <p class="hero-subtitle animate__animated animate__fadeIn animate__delay-1s">We create unforgettable
+              experiences for birthdays, weddings, anniversaries, and all your special celebrations. Let us turn your
+              vision into a magical reality.</p>
+            <div class="animate__animated animate__fadeIn animate__delay-2s">
+              <button class="btn book-now-btn me-3 mb-3 mb-md-0" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                <i class="fas fa-calendar-check me-2"></i> Book Your Event Now
+              </button>
+              <a href="#services" class="btn secondary-btn">
+                <i class="fas fa-concierge-bell me-2"></i> Our Services
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-md-12">
+          <div class="hero-image animate__animated animate__fadeInRight animate__delay-1s">
+            <img
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+              alt="Celebration Party" class="img-fluid rounded-lg shadow-lg">
+            <div class="image-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="events-section" id="events">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Specialized Events</h2>
+      </div>
+
+      <div class="row">
+        <!-- Birthday Event -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-birthday-cake event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Birthday Celebrations</h3>
+              <p class="event-description">Make your birthday unforgettable with our creative themes, decorations, and
+                entertainment packages tailored for all ages.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book
+                Birthday</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wedding Event -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-heart event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Weddings</h3>
+              <p class="event-description">Your dream wedding comes to life with our comprehensive planning, venue
+                selection, decor, and coordination services.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book
+                Wedding</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anniversary Event -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-glass-cheers event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Anniversaries</h3>
+              <p class="event-description">Celebrate years of love and commitment with our romantic and memorable
+                anniversary celebration packages.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book
+                Anniversary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <!-- Corporate Event -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-briefcase event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Corporate Events</h3>
+              <p class="event-description">Professional planning for corporate gatherings, conferences, product
+                launches, and team-building activities.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book
+                Corporate</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baby Shower Event -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1599623560574-39d485900c95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-baby event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Baby Showers</h3>
+              <p class="event-description">Celebrate the upcoming arrival of a little one with our adorable themed baby
+                shower decorations and activities.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Baby
+                Shower</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Celebration -->
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card">
+            <div class="event-img"
+              style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');">
+              <div class="event-overlay">
+                <i class="fas fa-star event-icon"></i>
+              </div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Custom Celebrations</h3>
+              <p class="event-description">Have a unique celebration in mind? We'll work with you to create a custom
+                event that perfectly matches your vision.</p>
+              <button class="btn book-now-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Custom
+                Event</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Comprehensive Services</h2>
+        <p class="mt-3">We offer end-to-end event planning services to ensure every detail is perfect</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h3 class="service-title">Event Planning</h3>
+            <p class="service-description">Complete event planning from concept to execution, ensuring every detail
+              aligns with your vision.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Concept Development</li>
+              <li><i class="fas fa-check"></i> Budget Management</li>
+              <li><i class="fas fa-check"></i> Timeline Creation</li>
+              <li><i class="fas fa-check"></i> Vendor Coordination</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h3 class="service-title">Decor & Styling</h3>
+            <p class="service-description">Transform any venue with our creative decor and styling services tailored to
+              your event theme.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Theme Development</li>
+              <li><i class="fas fa-check"></i> Floral Arrangements</li>
+              <li><i class="fas fa-check"></i> Lighting Design</li>
+              <li><i class="fas fa-check"></i> Custom Installations</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h3 class="service-title">Catering Management</h3>
+            <p class="service-description">Delicious culinary experiences curated by top chefs, with menus tailored to
+              your preferences.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Menu Planning</li>
+              <li><i class="fas fa-check"></i> Chef Coordination</li>
+              <li><i class="fas fa-check"></i> Dietary Accommodations</li>
+              <li><i class="fas fa-check"></i> Beverage Services</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-music"></i>
+            </div>
+            <h3 class="service-title">Entertainment</h3>
+            <p class="service-description">From live bands to DJs and performers, we source the perfect entertainment
+              for your event.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Live Music Booking</li>
+              <li><i class="fas fa-check"></i> DJ Services</li>
+              <li><i class="fas fa-check"></i> Performers & Acts</li>
+              <li><i class="fas fa-check"></i> Audio-Visual Setup</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <h3 class="service-title">Photography & Videography</h3>
+            <p class="service-description">Capture every special moment with our professional photography and
+              videography services.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Professional Photographers</li>
+              <li><i class="fas fa-check"></i> Cinematic Videography</li>
+              <li><i class="fas fa-check"></i> Photo Booth Rentals</li>
+              <li><i class="fas fa-check"></i> Custom Albums</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h3 class="service-title">On-Day Coordination</h3>
+            <p class="service-description">Stress-free event days with our professional coordinators managing every
+              detail on-site.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Vendor Management</li>
+              <li><i class="fas fa-check"></i> Guest Coordination</li>
+              <li><i class="fas fa-check"></i> Timeline Execution</li>
+              <li><i class="fas fa-check"></i> Problem Solving</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <div class="about-image"></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-content">
+            <h2>Our Story & Experience</h2>
+            <p>CelebrateLife was founded in 2010 with a simple mission: to create extraordinary celebrations that
+              reflect our clients' unique personalities and stories. What started as a small team of passionate event
+              planners has grown into a full-service event management company.</p>
+            <p>Over the past decade, we've had the privilege of orchestrating over 1,500 celebrations, from intimate
+              gatherings to grand weddings and corporate galas. Our team of certified event planners, designers, and
+              coordinators brings creativity, precision, and joy to every event we organize.</p>
+            <p>We believe that every celebration tells a story, and we're dedicated to making yours unforgettable. Our
+              attention to detail, commitment to excellence, and passion for celebration sets us apart in the event
+              planning industry.</p>
+
+            <div class="stats-container">
+              <div class="stat-item">
+                <span class="stat-number" data-count="1500">0</span>
+                <span class="stat-label">Events Planned</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-count="12">0</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-count="50">0</span>
+                <span class="stat-label">Team Members</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-count="98">0</span>
+                <span class="stat-label">Client Satisfaction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="section-title">
+        <h2>Meet Our Expert Team</h2>
+        <p class="mt-3">Our dedicated professionals are passionate about creating unforgettable experiences</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Sarah Johnson">
+            </div>
+            <h4 class="team-name">Sarah Johnson</h4>
+            <p class="team-role">Creative Director</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Michael Chen">
+            </div>
+            <h4 class="team-name">Michael Chen</h4>
+            <p class="team-role">Lead Event Planner</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Emily Rodriguez">
+            </div>
+            <h4 class="team-name">Emily Rodriguez</h4>
+            <p class="team-role">Decor Specialist</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="David Williams">
+            </div>
+            <h4 class="team-name">David Williams</h4>
+            <p class="team-role">Vendor Relations</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-title white">
+        <h2>Get In Touch</h2>
+        <p class="mt-3">We'd love to hear about your upcoming celebration</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="contact-info">
+            <h3 class="mb-4">Contact Information</h3>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Our Office</h4>
+                <p>123 Celebration Street, DLF Cybercity<br>Bhubaneswar, Odisha</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Phone Number</h4>
+                <p>+91 9876543210<br>+91 9876542130</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email Address</h4>
+                <p>info@celebratelife.com<br>bookings@celebratelife.com</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Working Hours</h4>
+                <p>Monday - Friday: 9AM - 6PM<br>Saturday: 10AM - 4PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="contact-form">
+            <h3 class="mb-4">Send Us a Message</h3>
+            <form id="contactForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <input type="text" class="form-control" id="contactName" placeholder="Your Name" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <input type="email" class="form-control" id="contactEmail" placeholder="Your Email" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control" id="contactSubject" placeholder="Subject" required>
+              </div>
+
+              <div class="mb-3">
+                <select class="form-select" id="contactService" required>
+                  <option value="">Select Service Interested In</option>
+                  <option value="event-planning">Event Planning</option>
+                  <option value="wedding">Wedding Planning</option>
+                  <option value="corporate">Corporate Events</option>
+                  <option value="decor">Decor & Styling</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your Message..."
+                  required></textarea>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn book-now-btn">
+                  <i class="fas fa-paper-plane me-2"></i> Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">Ready to Plan Your Perfect Event?</h2>
+      <p class="cta-description">Our team of expert planners is ready to bring your vision to life. Whether it's an
+        intimate gathering or a grand celebration, we handle every detail so you can enjoy your special day.</p>
+      <div class="cta-buttons">
+        <button class="btn book-now-btn me-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+          <i class="fas fa-calendar-alt me-2"></i> Book Your Consultation Now
+        </button>
+        <a href="#contact" class="btn secondary-btn">
+          <i class="fas fa-phone me-2"></i> Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Book Your Event</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="bookingForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="fullName" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="fullName" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="email" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="phone" class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="phone" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="eventType" class="form-label">Event Type</label>
+                  <select class="form-select" id="eventType" required>
+                    <option value="">Select Event Type</option>
+                    <option value="birthday">Birthday Celebration</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="anniversary">Anniversary</option>
+                    <option value="corporate">Corporate Event</option>
+                    <option value="baby-shower">Baby Shower</option>
+                    <option value="other">Other Celebration</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="eventDate" class="form-label">Event Date</label>
+                  <input type="date" class="form-control" id="eventDate" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="guestCount" class="form-label">Approximate Guest Count</label>
+                  <input type="number" class="form-control" id="guestCount" min="1" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Additional Details</label>
+              <textarea class="form-control" id="message" rows="3"
+                placeholder="Tell us about your vision, theme, or any special requirements..."></textarea>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn book-now-btn">Submit Booking Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <a href="#" class="footer-logo">CelebrateLife</a>
+          <p class="footer-description">Creating unforgettable celebrations and turning your special moments into
+            magical memories since 2010.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+          <h5 class="footer-heading">Quick Links</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+          <h5 class="footer-heading">Our Events</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#">Birthday Parties</a></li>
+            <li><a href="#">Wedding Planning</a></li>
+            <li><a href="#">Anniversaries</a></li>
+            <li><a href="#">Corporate Events</a></li>
+            <li><a href="#">Custom Celebrations</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2026 CelebrateLife. All Rights Reserved. | Designed by YEEREENA with <i
+            class="fas fa-heart text-danger"></i> for
+          your celebrations</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Form submission handlers
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Get form values
+      const fullName = document.getElementById('fullName').value;
+      const eventType = document.getElementById('eventType').value;
+
+      // Show success message
+      alert(`Thank you, ${fullName}! Your ${eventType} booking request has been submitted. We'll contact you within 24 hours.`);
+
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+      modal.hide();
+
+      // Reset form
+      document.getElementById('bookingForm').reset();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Get form values
+      const contactName = document.getElementById('contactName').value;
+
+      // Show success message
+      alert(`Thank you, ${contactName}! Your message has been sent. We'll get back to you soon.`);
+
+      // Reset form
+      document.getElementById('contactForm').reset();
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Set minimum date for event date input to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('eventDate').setAttribute('min', today);
+
+    // Animate stats counter
+    function animateCounter() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        const increment = target / 100;
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            stat.textContent = target + (stat.getAttribute('data-count') === '98' ? '%' : '+');
+            clearInterval(timer);
+          } else {
+            stat.textContent = Math.floor(current) + (stat.getAttribute('data-count') === '98' ? '%' : '+');
+          }
+        }, 20);
+      });
+    }
+
+    // Initialize stats counter when section is in view
+    const aboutSection = document.querySelector('.about-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    observer.observe(aboutSection);
+
+    // Add animation to elements on scroll
+    const animationObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+          animationObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Observe elements to animate
+    document.querySelectorAll('.event-card, .service-card, .team-member').forEach(element => {
+      animationObserver.observe(element);
+    });
+
+    // Fix for mobile viewport height on hero section
+    function setHeroHeight() {
+      const heroSection = document.querySelector('.hero-section');
+      const vh = window.innerHeight * 0.01;
+      heroSection.style.setProperty('--vh', `${vh}px`);
+    }
+
+    // Initial call
+    setHeroHeight();
+
+    // Update on resize
+    window.addEventListener('resize', setHeroHeight);
+  </script>
+</body>
+
+</html>
